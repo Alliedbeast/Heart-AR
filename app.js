@@ -1,20 +1,39 @@
-const heartModel = document.querySelector("#heart-model");
-const modelStatus = document.querySelector("#model-status");
+const viewer = document.querySelector("#heart-model");
+const status = document.querySelector("#model-status");
+const arButton = document.querySelector("#ar-button");
 
-if (heartModel && modelStatus) {
-  heartModel.addEventListener("load", () => {
-    modelStatus.textContent = "3D model loaded";
+if (viewer && status) {
+  const updateARAvailability = () => {
+    status.textContent = viewer.canActivateAR
+      ? "3D model ready · AR available"
+      : "3D model ready · Checking AR support";
+  };
+
+  viewer.addEventListener("load", updateARAvailability);
+
+  viewer.addEventListener("error", () => {
+    status.textContent = "Could not load the 3D model";
   });
 
-  heartModel.addEventListener("error", () => {
-    modelStatus.textContent = "3D model file not added yet";
-  });
+  viewer.addEventListener("ar-status", (event) => {
+    const state = event.detail.status;
 
-  heartModel.addEventListener("ar-status", (event) => {
-    if (event.detail.status === "session-started") {
-      modelStatus.textContent = "AR session started";
-    } else if (event.detail.status === "not-presenting") {
-      modelStatus.textContent = "3D viewer ready";
+    if (state === "session-started") {
+      status.textContent = "AR is running";
+    } else if (state === "object-placed") {
+      status.textContent = "Heart placed in your space";
+    } else if (state === "not-presenting") {
+      status.textContent = "3D model ready";
+    } else if (state === "failed") {
+      status.textContent = "AR could not start · Check Chrome and Google Play Services for AR";
     }
+  });
+
+  arButton?.addEventListener("click", () => {
+    window.setTimeout(() => {
+      if (!viewer.canActivateAR) {
+        status.textContent = "AR unavailable · Open this page in Chrome and update Google Play Services for AR";
+      }
+    }, 300);
   });
 }
