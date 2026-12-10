@@ -15,7 +15,7 @@ h1 span{color:var(--accent-light)}
 .section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
 h2{margin:0;font-size:1.65rem;letter-spacing:-.04em}
 .status{color:var(--muted);font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:5px 11px}
-.viewer-shell{overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#1a2940,#0d1728)}
+.viewer-shell{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#1a2940,#0d1728)}
 model-viewer{display:block;width:100%;height:min(68vh,620px);min-height:360px;--poster-color:transparent}
 .ar-button{position:absolute;right:18px;bottom:18px;border:0;border-radius:99px;padding:12px 18px;background:var(--accent);color:#250b12;font:inherit;font-weight:800;cursor:pointer}
 .ar-button:hover{background:var(--accent-light)}
