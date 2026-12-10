@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="Explore the human heart in interactive 3D and augmented reality.">
+  <meta name="description" content="Explore the human heart in interactive 3D and learn the function of its major anatomical parts.">
   <title>HeartAR | Explore the Human Heart</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
@@ -20,7 +20,7 @@
     <section class="intro">
       <p class="eyebrow">HUMAN ANATOMY · INTERACTIVE LEARNING</p>
       <h1>Explore the <span>human heart.</span></h1>
-      <p class="intro-copy">Rotate the 3D model, zoom in, and view the heart in your real surroundings using augmented reality.</p>
+      <p class="intro-copy">Rotate the 3D model, zoom in, and select a numbered marker to learn what each major part of the heart does. On supported devices, you can also explore it in augmented reality.</p>
     </section>
 
     <section class="viewer-section" aria-labelledby="viewer-heading">
@@ -33,7 +33,7 @@
         <model-viewer
           id="heart-model"
           src="assets/anatomical-human-heart.glb"
-          alt="Interactive three-dimensional model of a human heart"
+          alt="Interactive three-dimensional model of a human heart with numbered learning markers"
           camera-controls
           auto-rotate
           rotation-per-second="16deg"
@@ -45,11 +45,53 @@
           ar-scale="auto"
           interaction-prompt="auto"
           loading="eager">
+          <button slot="hotspot" class="heart-hotspot" data-part="aorta" data-position="0.08m 0.79m 0.12m" data-normal="0 1 0" aria-label="1. Aorta">1</button>
+          <button slot="hotspot" class="heart-hotspot" data-part="pulmonary-artery" data-position="-0.27m 0.62m 0.29m" data-normal="0 0 1" aria-label="2. Pulmonary artery">2</button>
+          <button slot="hotspot" class="heart-hotspot" data-part="vena-cava" data-position="-0.39m 0.43m 0.02m" data-normal="-1 0 0" aria-label="3. Vena cava">3</button>
+          <button slot="hotspot" class="heart-hotspot" data-part="right-atrium" data-position="-0.28m 0.18m 0.34m" data-normal="0 0 1" aria-label="4. Right atrium">4</button>
+          <button slot="hotspot" class="heart-hotspot" data-part="left-atrium" data-position="0.25m 0.30m 0.27m" data-normal="0 0 1" aria-label="5. Left atrium">5</button>
+          <button slot="hotspot" class="heart-hotspot" data-part="right-ventricle" data-position="-0.17m -0.36m 0.39m" data-normal="0 0 1" aria-label="6. Right ventricle">6</button>
+          <button slot="hotspot" class="heart-hotspot" data-part="left-ventricle" data-position="0.25m -0.48m 0.24m" data-normal="0 0 1" aria-label="7. Left ventricle">7</button>
+          <button slot="hotspot" class="heart-hotspot" data-part="septum" data-position="0.02m -0.15m 0.42m" data-normal="0 0 1" aria-label="8. Septum">8</button>
           <button slot="ar-button" class="ar-button" type="button">View in your space</button>
         </model-viewer>
       </div>
 
-      <p class="viewer-hint">Drag to rotate · Pinch to zoom · Tap “View in your space” to start AR</p>
+      <p class="viewer-hint">Drag to rotate · Pinch to zoom · Select a numbered marker to learn a part · Tap “View in your space” for AR</p>
+    </section>
+
+    <section class="learning-section" aria-labelledby="learning-heading">
+      <div class="learning-heading">
+        <div>
+          <p class="eyebrow">LEARN THE ANATOMY</p>
+          <h2 id="learning-heading">Explore each part</h2>
+        </div>
+        <span class="selection-count" id="selection-count">Select any part</span>
+      </div>
+
+      <div class="learning-layout">
+        <div class="part-list" id="part-list" aria-label="Heart parts">
+          <button class="part-button is-active" type="button" data-part="aorta" aria-pressed="true"><span>1</span><strong>Aorta</strong></button>
+          <button class="part-button" type="button" data-part="pulmonary-artery" aria-pressed="false"><span>2</span><strong>Pulmonary artery</strong></button>
+          <button class="part-button" type="button" data-part="vena-cava" aria-pressed="false"><span>3</span><strong>Vena cava</strong></button>
+          <button class="part-button" type="button" data-part="right-atrium" aria-pressed="false"><span>4</span><strong>Right atrium</strong></button>
+          <button class="part-button" type="button" data-part="left-atrium" aria-pressed="false"><span>5</span><strong>Left atrium</strong></button>
+          <button class="part-button" type="button" data-part="right-ventricle" aria-pressed="false"><span>6</span><strong>Right ventricle</strong></button>
+          <button class="part-button" type="button" data-part="left-ventricle" aria-pressed="false"><span>7</span><strong>Left ventricle</strong></button>
+          <button class="part-button" type="button" data-part="septum" aria-pressed="false"><span>8</span><strong>Septum</strong></button>
+        </div>
+
+        <article class="part-detail" id="part-detail" aria-live="polite">
+          <p class="detail-kicker" id="detail-kicker">PART 01 · MAJOR BLOOD VESSEL</p>
+          <h3 id="detail-title">Aorta</h3>
+          <p id="detail-description">The aorta is the largest artery in the body. It carries oxygen-rich blood away from the left ventricle to the rest of the body.</p>
+          <div class="function-block">
+            <span>MAIN FUNCTION</span>
+            <p id="detail-function">Delivers oxygen-rich blood from the heart to the body.</p>
+          </div>
+        </article>
+      </div>
+      <p class="anatomy-note">Learning note: the supplied 3D heart is one combined mesh, so numbered markers indicate approximate anatomical regions rather than separately selectable tissue surfaces.</p>
     </section>
   </main>
 
