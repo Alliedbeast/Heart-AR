@@ -40,13 +40,13 @@
           shadow-intensity="1"
           exposure="1"
           ar
-          ar-modes="scene-viewer"
+          ar-modes="webxr scene-viewer"
           ar-placement="floor"
           ar-scale="auto"
           interaction-prompt="auto"
           loading="eager">
+          <button slot="ar-button" class="ar-button" type="button">View in your space</button>
         </model-viewer>
-        <button id="launch-ar" class="ar-button" type="button">View in your space</button>
       </div>
 
       <p class="viewer-hint">Drag to rotate · Pinch to zoom · Tap “View in your space” to start AR</p>
