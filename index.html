@@ -13,33 +13,46 @@
 <body>
   <header class="site-header">
     <a class="brand" href="./"><span class="brand-mark">H</span> HeartAR</a>
-    <span class="header-note">A 3D learning experience</span>
+    <span class="header-note">Interactive heart anatomy</span>
   </header>
+
   <main>
     <section class="intro">
       <p class="eyebrow">HUMAN ANATOMY · INTERACTIVE LEARNING</p>
-      <h1>Get closer to the <span>human heart.</span></h1>
-      <p class="intro-copy">Explore a three-dimensional heart, learn how it works, and bring it into your space with augmented reality.</p>
+      <h1>Explore the <span>human heart.</span></h1>
+      <p class="intro-copy">Rotate the 3D model, zoom in, and view the heart in your real surroundings using augmented reality.</p>
     </section>
+
     <section class="viewer-section" aria-labelledby="viewer-heading">
       <div class="section-heading">
-        <div><p class="eyebrow">EXPLORE</p><h2 id="viewer-heading">The heart in 3D</h2></div>
-        <span class="status" id="model-status" role="status">Waiting for 3D model</span>
+        <h2 id="viewer-heading">The heart in 3D</h2>
+        <span class="status" id="model-status" role="status" aria-live="polite">Loading 3D model…</span>
       </div>
+
       <div class="viewer-shell">
-        <model-viewer id="heart-model" src="assets/anatomical-human-heart.glb" alt="Interactive three-dimensional model of a human heart" camera-controls auto-rotate rotation-per-second="16deg" shadow-intensity="1" exposure="1" ar ar-modes="scene-viewer webxr" ar-placement="floor" interaction-prompt="auto" loading="eager">
-          <div slot="poster" class="model-placeholder"><div class="heart-symbol" aria-hidden="true">♥</div><h3>Your 3D heart will appear here</h3><p>We're preparing the model asset. The viewer is ready.</p></div>
-          <button slot="ar-button" class="ar-button" id="ar-button">View in your space</button>
+        <model-viewer
+          id="heart-model"
+          src="assets/anatomical-human-heart.glb"
+          alt="Interactive three-dimensional model of a human heart"
+          camera-controls
+          auto-rotate
+          rotation-per-second="16deg"
+          shadow-intensity="1"
+          exposure="1"
+          ar
+          ar-modes="scene-viewer webxr"
+          ar-placement="floor"
+          ar-scale="auto"
+          interaction-prompt="auto"
+          loading="eager">
+          <button slot="ar-button" class="ar-button" id="ar-button" type="button">View in your space</button>
         </model-viewer>
       </div>
-      <p class="viewer-hint">Drag to rotate · Scroll or pinch to zoom · Use the AR button on a supported Android phone</p>
-    </section>
-    <section class="learning-grid" aria-label="Learning sections">
-      <article class="info-card"><span class="card-number">01</span><h3>Explore the structure</h3><p>Discover the chambers, valves, and major blood vessels that make up the human heart.</p><span class="coming-soon">Learning guide coming next</span></article>
-      <article class="info-card"><span class="card-number">02</span><h3>Understand blood flow</h3><p>Follow the path blood takes through the heart and lungs, then out to the body.</p><span class="coming-soon">Learning guide coming next</span></article>
-      <article class="info-card"><span class="card-number">03</span><h3>Test your knowledge</h3><p>Check what you've learned with a short interactive heart anatomy quiz.</p><span class="coming-soon">Quiz coming next</span></article>
+
+      <p class="viewer-hint">Drag to rotate · Pinch to zoom · Tap “View in your space” to start AR</p>
     </section>
   </main>
+
   <footer><span>HeartAR</span><span>Learn anatomy by exploring.</span></footer>
 </body>
 </html>
