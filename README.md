@@ -3,7 +3,7 @@
 HeartAR is a small, mobile-friendly educational prototype that lets a visitor inspect a 3D anatomical human heart in the browser and, on a compatible device, place it in their surroundings using augmented reality (AR).
 
 **Live prototype:** https://alliedbeast.github.io/Heart-AR/  
-**Repository:** https://github.com/Alliedbeast/Heart-AR
+
 
 > **Project status:** Working trial prototype. The browser-based 3D viewer and AR launch path have been brought to a working state and manually confirmed by the project owner. This is a miniature proof of concept, not yet a complete anatomy-learning platform. AR tracking stability can still depend on the phone, lighting, surface, and AR runtime.
 
